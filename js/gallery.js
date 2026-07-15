@@ -88,12 +88,16 @@ gallery.addEventListener('click', onGalleryClick);
 
 function onGalleryClick(event) {
   event.preventDefault();
+
   if (!event.target.classList.contains('gallery-image')) {
     return;
   }
   const largeImageUrl = event.target.dataset.source;
   const imageAlt = event.target.alt;
 
-  console.log('Велике зображення:', largeImageUrl);
-  console.log('Опис зображення:', imageAlt);
+  const instance = basicLightbox.create(`
+    <img src="${largeImageUrl}" alt="${imageAlt}" width="1112" height="640">
+  `);
+
+  instance.show();
 }
